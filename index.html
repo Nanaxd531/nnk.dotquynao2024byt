@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng dẫn chẩn đoán và điều trị đột quỵ não — Bộ Y tế (3312/QĐ-BYT)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-red: #b91c1c;
+      --accent-red-dark: #991b1b;
+      --accent-red-soft: #fef2f2;
+      --border-light: #e2e8f0;
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.055);
+      --radius-card: 14px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Merriweather', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrapper {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ===== SIDEBAR MỤC LỤC ===== */
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      max-height: calc(100vh - 48px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 40;
+    }
+
+    .sidebar-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border-light);
+      background: #ffffff;
+    }
+
+    .sidebar-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .progress-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-red);
+      background: var(--accent-red-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(185, 28, 28, 0.18);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #dc2626, #991b1b);
+      border-radius: 999px;
+      transition: width 0.12s ease-out;
+    }
+
+    .mobile-toc-toggle {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .toc-nav {
+      padding: 10px 12px 16px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    .toc-nav::-webkit-scrollbar {
+      width: 5px;
+    }
+    .toc-nav::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+      border-left: 3px solid transparent;
+      transition: all 0.18s ease;
+      font-weight: 500;
+    }
+
+    .toc-link:hover {
+      background: #f8fafc;
+      color: var(--text-primary);
+    }
+
+    .toc-link.active {
+      color: var(--accent-red);
+      background: var(--accent-red-soft);
+      border-left-color: var(--accent-red);
+      font-weight: 700;
+    }
+
+    /* ===== CỘT PHẢI: NỘI DUNG ===== */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 32px 38px;
+    }
+
+    /* Thẻ tiêu đề */
+    .title-card {
+      border-top: 5px solid var(--accent-red);
+      padding: 34px 38px 30px;
+    }
+
+    .doc-category {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .doc-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--accent-red);
+      letter-spacing: -0.015em;
+    }
+
+    .doc-subtitle {
+      margin: 0 0 22px;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      font-style: italic;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.9rem;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .meta-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .meta-value {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .meta-value a {
+      color: var(--accent-red);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .meta-value a:hover {
+      text-decoration: underline;
+    }
+
+    /* Nội dung học thuật trong thẻ */
+    .section-card h2 {
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--accent-red-soft);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--accent-red-dark);
+      line-height: 1.35;
+    }
+
+    .section-card h3 {
+      margin: 24px 0 10px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .section-card h4 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .section-card p {
+      margin: 0 0 12px;
+      text-indent: 2em;
+      text-align: justify;
+      color: var(--text-primary);
+    }
+
+    .section-card p.no-indent {
+      text-indent: 0;
+    }
+
+    .section-card ul,
+    .section-card ol {
+      margin: 8px 0 14px;
+      padding-left: 1.6em;
+    }
+
+    .section-card li {
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .section-card li ul {
+      margin-top: 5px;
+      margin-bottom: 6px;
+    }
+
+    /* Hộp ghi chú / công thức / tóm tắt */
+    .callout {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent-red);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    .callout p {
+      text-indent: 0 !important;
+      margin-bottom: 6px;
+    }
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    .formula-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin: 14px 0;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      color: #78350f;
+      text-align: center;
+    }
+
+    /* Bảng học thuật */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+      min-width: 480px;
+    }
+
+    thead th {
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fcfcfd;
+    }
+
+    .badge-grade {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .ref-list {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      padding-left: 1.4em;
+    }
+
+    .ref-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Nút cuộn lên đầu trang */
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 14px rgba(185, 28, 28, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-2px);
+      background: var(--accent-red-dark);
+    }
+
+    /* ===== RESPONSIVE MOBILE & TABLET ===== */
+    @media (max-width: 960px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        padding: 14px 12px 48px;
+        gap: 16px;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 10px;
+        max-height: none;
+      }
+
+      .sidebar-header {
+        padding: 12px 16px;
+      }
+
+      .sidebar-title-row {
+        margin-bottom: 8px;
+      }
+
+      .mobile-toc-toggle {
+        display: inline-flex;
+      }
+
+      .toc-nav {
+        display: none;
+        max-height: 55vh;
+        border-top: 1px solid var(--border-light);
+      }
+
+      .sidebar.open .toc-nav {
+        display: block;
+      }
+
+      .card,
+      .title-card {
+        padding: 22px 18px;
+      }
+
+      .section-card p {
+        text-align: left;
+        text-indent: 1.5em;
+      }
+
+      html {
+        scroll-padding-top: 90px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .sidebar,
+      .back-to-top {
+        display: none;
+      }
+      .page-wrapper {
+        display: block;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        margin-bottom: 16px;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- CỘT TRÁI: STICKY SIDEBAR MỤC LỤC -->
+    <aside class="sidebar" id="sidebar" aria-label="Mục lục tài liệu">
+      <div class="sidebar-header">
+        <div class="sidebar-title-row">
+          <h2 class="sidebar-title">NỘI DUNG</h2>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="progress-badge" id="reading-progress">0%</span>
+            <button type="button" class="mobile-toc-toggle" id="toc-toggle" aria-expanded="false">
+              Mục lục ▾
+            </button>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <nav class="toc-nav" id="toc-nav">
+        <ul class="toc-list">
+          <li><a class="toc-link active" href="#quyet-dinh">Quyết định &amp; Ban biên soạn</a></li>
+          <li><a class="toc-link" href="#viet-tat">Danh mục chữ viết tắt</a></li>
+          <li><a class="toc-link" href="#bai-1">1. Đột quỵ nhẹ &amp; CTMNTQ</a></li>
+          <li><a class="toc-link" href="#bai-2">2. Nhồi máu não cấp</a></li>
+          <li><a class="toc-link" href="#bai-3">3. Chảy máu não</a></li>
+          <li><a class="toc-link" href="#bai-4">4. Phình động mạch não vỡ</a></li>
+          <li><a class="toc-link" href="#bai-5">5. Phình động mạch não chưa vỡ</a></li>
+          <li><a class="toc-link" href="#bai-6">6. Huyết khối tĩnh mạch não</a></li>
+          <li><a class="toc-link" href="#bai-7">7. Sa sút trí tuệ mạch máu</a></li>
+          <li><a class="toc-link" href="#bai-8">8. Dị dạng thông động tĩnh mạch não</a></li>
+          <li><a class="toc-link" href="#bai-9">9. Hình ảnh học trong NMN cấp</a></li>
+          <li><a class="toc-link" href="#bai-10">10. Tiêu huyết khối trong NMN cấp</a></li>
+          <li><a class="toc-link" href="#bai-11">11. Can thiệp nội mạch NMN cấp</a></li>
+          <li><a class="toc-link" href="#bai-12">12. Dự phòng tái phát NMN</a></li>
+          <li><a class="toc-link" href="#bai-13">13. Phục hồi chức năng sau đột quỵ</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- CỘT PHẢI: THẺ TIÊU ĐỀ VÀ CÁC THẺ NỘI DUNG -->
+    <main class="main-content" id="main-content">
+      <!-- Thẻ tiêu đề -->
+      <header class="card title-card">
+        <span class="doc-category">BỘ Y TẾ • TÀI LIỆU CHUYÊN MÔN • SỐ 3312/QĐ-BYT</span>
+        <h1 class="doc-title">HƯỚNG DẪN CHẨN ĐOÁN VÀ ĐIỀU TRỊ ĐỘT QUỴ NÃO</h1>
+        <p class="doc-subtitle">
+          Ban hành kèm theo Quyết định số 3312/QĐ-BYT ngày 05 tháng 11 năm 2024 của Bộ trưởng Bộ Y tế (thay thế Quyết định số 5331/QĐ-BYT ngày 23/12/2020)
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Chỉ đạo biên soạn</span>
+            <span class="meta-value">GS.TS. Trần Văn Thuấn — Thứ trưởng Bộ Y tế</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Chủ biên chuyên môn</span>
+            <span class="meta-value">GS.TS. Nguyễn Văn Thông, PGS.TS. Mai Duy Tôn, PGS.TS. Nguyễn Huy Thắng</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Cơ quan chủ trì &amp; Thẩm định</span>
+            <span class="meta-value">Cục Quản lý Khám, chữa bệnh — Bộ Y tế &amp; Hội Đột quỵ Việt Nam</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Liên hệ &amp; Văn bản gốc</span>
+            <span class="meta-value">
+              <a href="https://kcb.vn" target="_blank" rel="noopener noreferrer">Website Cục KCB (kcb.vn)</a> •
+              <a href="https://moh.gov.vn" target="_blank" rel="noopener noreferrer">Cổng TTĐT Bộ Y tế</a>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- QUYẾT ĐỊNH & BAN BIÊN SOẠN -->
+      <section class="card section-card" id="quyet-dinh">
+        <h2>Quyết định ban hành &amp; Danh sách Ban biên soạn</h2>
+        <div class="callout">
+          <p><strong>QUYẾT ĐỊNH SỐ 3312/QĐ-BYT</strong> — Hà Nội, ngày 05 tháng 11 năm 2024</p>
+          <p><em>Về việc ban hành tài liệu chuyên môn “Hướng dẫn chẩn đoán và điều trị đột quỵ não”</em></p>
+        </div>
+        <p>Căn cứ Luật Khám bệnh, chữa bệnh năm 2023 và Nghị định số 95/2022/NĐ-CP ngày 15/11/2022 của Chính phủ; theo đề nghị của Cục trưởng Cục Quản lý khám, chữa bệnh, Bộ trưởng Bộ Y tế quyết định ban hành tài liệu chuyên môn “Hướng dẫn chẩn đoán và điều trị đột quỵ não” áp dụng tại các cơ sở khám bệnh, chữa bệnh trong cả nước. Quyết định có hiệu lực kể từ ngày ký ban hành và thay thế Quyết định số 5331/QĐ-BYT ngày 23/12/2020.</p>
+
+        <h3>Danh sách Ban biên soạn &amp; Thẩm định</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vai trò</th>
+                <th>Họ và tên</th>
+                <th>Đơn vị công tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chỉ đạo biên soạn</strong></td>
+                <td>GS.TS. Trần Văn Thuấn</td>
+                <td>Thứ trưởng Bộ Y tế</td>
+              </tr>
+              <tr>
+                <td rowspan="3"><strong>Chủ biên</strong></td>
+                <td>GS.TS. Nguyễn Văn Thông</td>
+                <td>Chủ tịch Hội Đột quỵ Việt Nam</td>
+              </tr>
+              <tr>
+                <td>PGS.TS. Mai Duy Tôn</td>
+                <td>Chủ tịch Hội Đột quỵ TP. Hà Nội; Giám đốc Trung tâm Đột quỵ - BV Bạch Mai</td>
+              </tr>
+              <tr>
+                <td>PGS.TS. Nguyễn Huy Thắng</td>
+                <td>Chủ tịch Liên chi Hội Đột quỵ TP. HCM; Trưởng khoa Bệnh lý mạch máu não - BV Nhân dân 115</td>
+              </tr>
+              <tr>
+                <td><strong>Tham gia biên soạn &amp; thẩm định</strong></td>
+                <td colspan="2">
+                  GS.TS. Nguyễn Văn Thông; PGS.TS. Lương Ngọc Khuê; TS. Nguyễn Trọng Khoa; PGS.TS. Mai Duy Tôn; PGS.TS. Nguyễn Huy Thắng; PGS.TS. Nguyễn Hoàng Ngọc (BV TWQĐ 108); PGS.TS. Phạm Nguyên Sơn (Phó Chủ tịch Hội Tim mạch VN); TS. Trần Chí Cường (BV SIS Cần Thơ); TS. Nguyễn Thị Thu Huyền (BV Hữu Nghị Việt Tiệp); PGS.TS. Lê Văn Trường (BV TWQĐ 108); PGS.TS. Nguyễn Văn Chi (TT Cấp cứu A9 - BV Bạch Mai); PGS.TS. Tạ Mạnh Cường (Viện Tim mạch - BV Bạch Mai); PGS.TS. Võ Hồng Khôi (TT Thần kinh - BV Bạch Mai); PGS.TS. Vũ Đăng Lưu (TT Điện quang - BV Bạch Mai); PGS.TS. Trần Anh Tuấn (BV Bạch Mai); TS. Đào Việt Phương (BV Bạch Mai); TS. Trịnh Tiến Lực (BV Bạch Mai); PGS.TS. Lương Tuấn Khanh (TT PHCN - BV Bạch Mai); PGS.TS. Hoàng Bùi Hải (BV ĐH Y Hà Nội); PGS.TS. Phạm Đình Đài (BVQY 103); TS. Nguyễn Anh Tài (BV Chợ Rẫy); TS. Trần Quang Thắng (BV Lão khoa TW); TS. Nguyễn Bá Thắng (BV ĐH Y Dược TP.HCM); TS. Nguyễn Văn Tuyến (BV TWQĐ 108); PGS.TS. Nguyễn Đình Toàn (BV ĐH Y Dược Huế); ThS. Lê Vũ Huỳnh (BV ĐKTW Huế); ThS. Phạm Nguyên Bình (BV Nhân dân 115); ThS. Trương Lê Vân Ngọc (Cục QLKCB - BYT); TS. Lê Quang Đức (Cục QLD - BYT).
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Tổ thư ký</strong></td>
+                <td colspan="2">
+                  BSCKII. Nguyễn Tiến Dũng (BV Bạch Mai); ThS. Trương Lê Vân Ngọc (Cục QLKCB - BYT); CN. Đỗ Thị Thư (Cục QLKCB - BYT).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CHỮ VIẾT TẮT -->
+      <section class="card section-card" id="viet-tat">
+        <h2>Danh mục chữ viết tắt</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Từ viết tắt</th>
+                <th>Ý nghĩa</th>
+                <th>Từ viết tắt</th>
+                <th>Ý nghĩa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>ASPECTS</strong></td><td>Thang điểm ASPECTS</td><td><strong>LMWH</strong></td><td>Heparin trọng lượng phân tử thấp</td></tr>
+              <tr><td><strong>AVM</strong></td><td>Dị dạng động - tĩnh mạch</td><td><strong>MRI / CHT</strong></td><td>Cộng hưởng từ</td></tr>
+              <tr><td><strong>CMN</strong></td><td>Chảy máu não</td><td><strong>NIHSS</strong></td><td>Thang điểm đột quỵ NIHSS</td></tr>
+              <tr><td><strong>CT / CLVT</strong></td><td>Cắt lớp vi tính</td><td><strong>NMN</strong></td><td>Nhồi máu não</td></tr>
+              <tr><td><strong>CTMNTQ / TIA</strong></td><td>Cơn thiếu máu não thoáng qua</td><td><strong>NOAC / DOAC</strong></td><td>Chống đông đường uống thế hệ mới</td></tr>
+              <tr><td><strong>ĐK</strong></td><td>Đường kính</td><td><strong>PCC</strong></td><td>Phức hợp prothrombin cô đặc</td></tr>
+              <tr><td><strong>DNT</strong></td><td>Dịch não tủy</td><td><strong>PFO</strong></td><td>Còn lỗ bầu dục</td></tr>
+              <tr><td><strong>DSA</strong></td><td>Chụp động mạch não số hóa xóa nền</td><td><strong>PHCN</strong></td><td>Phục hồi chức năng</td></tr>
+              <tr><td><strong>ECG</strong></td><td>Điện tâm đồ</td><td><strong>TMCB</strong></td><td>Thiếu máu cục bộ</td></tr>
+              <tr><td><strong>FFP</strong></td><td>Huyết tương tươi đông lạnh</td><td><strong>TSHTM / THK</strong></td><td>Tiêu sợi huyết tĩnh mạch / tiêu huyết khối</td></tr>
+              <tr><td><strong>HATT</strong></td><td>Huyết áp tâm thu</td><td><strong>TEE</strong></td><td>Siêu âm tim qua thực quản</td></tr>
+              <tr><td><strong>HK / HKTMN</strong></td><td>Huyết khối / Huyết khối tĩnh mạch não</td><td><strong>YTNC</strong></td><td>Yếu tố nguy cơ</td></tr>
+              <tr><td><strong>KKTTC</strong></td><td>Kháng kết tập tiểu cầu</td><td><strong>LHKCH / LHK</strong></td><td>Lấy huyết khối cơ học</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BÀI 1 -->
+      <section class="card section-card" id="bai-1">
+        <h2>1. Hướng dẫn chẩn đoán và điều trị đột quỵ nhẹ và cơn thiếu máu não thoáng qua</h2>
+
+        <h3>1.1. Đại cương &amp; Định nghĩa</h3>
+        <p><strong>Đột quỵ nhẹ</strong> là tình trạng đột quỵ nhồi máu não mà có điểm NIHSS (thang điểm đột quỵ của Viện sức khỏe Quốc gia Hoa Kỳ) ≤ 5 điểm.</p>
+        <p><strong>Cơn thiếu máu não thoáng qua (CTMNTQ)</strong> được định nghĩa là sự khởi phát đột ngột triệu chứng thần kinh khu trú do thiếu máu não ở một khu vực hoặc võng mạc, các triệu chứng này kéo dài không quá 24 giờ và không có sự hiện diện tổn thương nhồi máu não cấp trên hình ảnh cộng hưởng từ.</p>
+        <p>Về dịch tễ học, hàng năm tại Hoa Kỳ có 200.000 đến 500.000 trường hợp được chẩn đoán CTMNTQ (tỷ lệ hiện mắc 2,3%; 1/15 số người trên 65 tuổi có tiền căn). Tại Hàn Quốc năm 2020, 29,7% tổng số người bệnh nhồi máu não đến viện trong 24 giờ đầu là đột quỵ nhẹ và 7,4% kèm rung nhĩ. Người bệnh CTMNTQ có nguy cơ cao tiến triển hoặc tái phát đột quỵ sớm.</p>
+
+        <h3>1.2. Nguyên nhân (Phân loại TOAST)</h3>
+        <ul>
+          <li>Xơ vữa động mạch lớn.</li>
+          <li>Huyết khối tim.</li>
+          <li>Tắc mạch nhỏ (đường kính ổ nhồi máu vùng sâu ≤ 1,5 cm).</li>
+          <li>Căn nguyên khác (lóc tách động mạch đoạn cổ, tình trạng tăng đông, đột quỵ do thuốc, thrombophilia, ung thư, viêm mạch...).</li>
+          <li>Căn nguyên chưa xác định.</li>
+        </ul>
+
+        <h3>1.3. Chẩn đoán</h3>
+        <h4>Lâm sàng</h4>
+        <p>Các dấu hiệu thần kinh khu trú điển hình dễ bị bỏ qua gồm: méo miệng nhẹ, chóng mặt, thất điều, nói khó, rung giật nhãn cầu, rối loạn cảm giác một bên hoặc liệt nhẹ khu trú nửa người, liệt một tay hoặc chân; triệu chứng có thể tiến triển nặng dần hoặc nặng lên từng bậc. Triệu chứng thần kinh khu trú gây khuyết tật là khiếm khuyết ngăn cản người bệnh thực hiện các hoạt động cơ bản hàng ngày (tắm, mặc quần áo, đi lại, vệ sinh, ăn uống) hoặc quay lại làm việc.</p>
+
+        <h4>Cận lâm sàng</h4>
+        <ul>
+          <li><strong>Chẩn đoán hình ảnh:</strong> CLVT sọ não không tiêm thuốc cản quang (tìm dấu hiệu sớm: mất phân biệt chất xám - chất trắng, giảm tỷ trọng nhân xám, giảm tỷ trọng vỏ não, mất phân biệt rãnh cuộn não). Cộng hưởng từ não - mạch não (DWI/FLAIR xác định tổn thương nhu mô, T2* đánh giá chảy máu chuyển dạng, TOF đánh giá mạch nội sọ).</li>
+          <li><strong>Chẩn đoán chức năng:</strong> Siêu âm tim qua thành ngực/thực quản, ECG và Holter ECG tìm rung nhĩ, siêu âm Doppler xuyên sọ (kèm test bóng khí tìm luồng thông phải - trái), siêu âm Doppler mạch cảnh - đốt sống.</li>
+          <li><strong>Xét nghiệm máu:</strong> Công thức máu, CRP, PT, APTT, điện giải đồ, creatinine, glucose, HbA1c, lipid máu (Cholesterol TP, LDL-C, HDL-C, ApoA, ApoB, Triglyceride), tốc độ máu lắng, bilan tự miễn/tăng đông (protein S, protein C, AT III...).</li>
+        </ul>
+
+        <h4>Chẩn đoán xác định &amp; Chẩn đoán phân biệt</h4>
+        <ul>
+          <li><strong>CTMNTQ:</strong> Triệu chứng tổn thương thần kinh khu trú kéo dài &lt; 24 giờ và không có hình ảnh tổn thương trên xung DWI của CHT não.</li>
+          <li><strong>Đột quỵ nhẹ:</strong> Triệu chứng tổn thương thần kinh khu trú, có hình ảnh tổn thương trên xung DWI và điểm NIHSS ≤ 5 điểm.</li>
+          <li><strong>Chẩn đoán phân biệt:</strong> Đau nửa đầu (migraine), ngất, động kinh, cơn mất trí nhớ thoáng qua, cơn hạ glucose máu...</li>
+        </ul>
+
+        <h3>1.4. Điều trị</h3>
+        <p>Nguyên tắc chung là điều trị dự phòng tái phát sớm nhất có thể, điều trị căn nguyên và kiểm soát yếu tố nguy cơ.</p>
+        <h4>Chống kết tập tiểu cầu (không có nguồn gốc từ tim)</h4>
+        <ul>
+          <li><strong>CTMNTQ nguy cơ thấp (ABCD2 &lt; 4):</strong> Aspirin 81–325 mg/ngày, sau đó duy trì 81–100 mg/ngày. Nếu tăng mẫn cảm hoặc viêm loét dạ dày: chuyển Clopidogrel 75 mg/ngày, hoặc Aspirin 25 mg + Dipyridamole 200 mg x 2 lần/ngày, hoặc Cilostazol 100 mg x 2 lần/ngày.</li>
+          <li><strong>CTMNTQ nguy cơ cao (ABCD2 ≥ 4) và đột quỵ nhẹ (NIHSS ≤ 3):</strong> Điều trị ngay lập tức (tối ưu trong 24 giờ đầu, tối đa 7 ngày đầu): Aspirin 81–325 mg (duy trì 81–100 mg/ngày) kết hợp Clopidogrel liều nạp 300–600 mg, duy trì 75 mg/ngày trong 21–90 ngày; sau đó chuyển chống kết tập tiểu cầu đơn.</li>
+          <li><strong>CTMNTQ nguy cơ cao (ABCD2 ≥ 5) và đột quỵ nhẹ (NIHSS ≤ 5):</strong> Điều trị sớm trong 24 giờ đầu (tối đa 7 ngày đầu): Aspirin 81–325 mg (duy trì 81–100 mg/ngày) kết hợp Ticagrelor liều nạp 180 mg, sau 12 giờ dùng 90 mg, duy trì 90 mg x 2 lần/ngày trong 30 ngày (lưu ý nguy cơ chảy máu cao).</li>
+        </ul>
+
+        <h4>Chống đông &amp; Kiểm soát yếu tố nguy cơ</h4>
+        <ul>
+          <li><strong>Rung nhĩ không có bệnh lý van tim:</strong> Ưu tiên DOACs (dabigatran, rivaroxaban, apixaban, edoxaban) hơn kháng vitamin K.</li>
+          <li><strong>Van hai lá cơ học hoặc hẹp van hai lá trung bình - nặng:</strong> Kháng vitamin K với mục tiêu INR 2,5–3,5.</li>
+          <li><strong>Sau phẫu thuật thay van hai lá/van ĐMC sinh học:</strong> Kháng vitamin K (INR 2–3) trong 3–6 tháng nếu nguy cơ chảy máu thấp, sau đó duy trì Aspirin 75–100 mg/ngày.</li>
+          <li><strong>Kiểm soát YTNC:</strong> Huyết áp &lt; 130/80 mmHg; LDL-C &lt; 70 mg/dL (1,8 mmol/L); HbA1c &lt; 7%; duy trì BMI &lt; 23; đeo máy CPAP nếu ngưng thở khi ngủ; cân nhắc stent/bóc nội mạc nếu hẹp cảnh ngoại sọ 50–99% có triệu chứng; đóng PFO nếu có chỉ định; thay đổi lối sống, bỏ thuốc lá (kể cả thuốc lá điện tử).</li>
+        </ul>
+
+        <h3>1.5. Tiến triển, Biến chứng &amp; Thang điểm ABCD2</h3>
+        <p>Thang điểm ABCD2 giúp phân tầng nguy cơ tái phát đột quỵ ở người bệnh CTMNTQ: nguy cơ thấp (0–3 điểm), nguy cơ cao (4–5 điểm), nguy cơ rất cao (6–7 điểm).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ký hiệu</th>
+                <th>Đặc điểm</th>
+                <th>Tiêu chí lâm sàng</th>
+                <th>Điểm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A</strong></td><td>Tuổi</td><td>&lt; 60 tuổi / ≥ 60 tuổi</td><td>0 / 1</td></tr>
+              <tr><td><strong>B</strong></td><td>Huyết áp</td><td>Huyết áp tâm thu &gt; 140 mmHg và/hoặc tâm trương ≥ 90 mmHg</td><td>1</td></tr>
+              <tr><td><strong>C</strong></td><td>Lâm sàng</td><td>Liệt nửa người (2) • Nói ngọng, không liệt (1) • Không ngọng, không liệt (0)</td><td>0 – 2</td></tr>
+              <tr><td><strong>D1</strong></td><td>Thời gian</td><td>≥ 60 phút (2) • 10–59 phút (1) • &lt; 10 phút (0)</td><td>0 – 2</td></tr>
+              <tr><td><strong>D2</strong></td><td>Đái tháo đường</td><td>Có tiền sử / mắc đái tháo đường</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BÀI 2 -->
+      <section class="card section-card" id="bai-2">
+        <h2>2. Hướng dẫn chẩn đoán và điều trị nhồi máu não cấp</h2>
+
+        <h3>2.1. Đại cương</h3>
+        <p>Nhồi máu não (NMN) cấp tính là dạng đột quỵ não đặc trưng bởi tình trạng mất đột ngột dòng máu lưu thông tới một vùng của não, dẫn đến tổn thương nhu mô não và mất chức năng thần kinh tương ứng. Tại Việt Nam, NMN chiếm 76,2% các trường hợp đột quỵ não; đột quỵ não là nguyên nhân gây tử vong hàng đầu giai đoạn 2009–2019 với mức tăng 9,1%. Tỷ lệ tử vong trong 30 ngày ở người bệnh NMN khoảng 8–12%.</p>
+
+        <h3>2.2. Chẩn đoán lâm sàng &amp; Phân độ NIHSS</h3>
+        <p>Khởi phát đột ngột với các triệu chứng: liệt nửa người/một chi/tứ chi, mất hoặc giảm cảm giác nửa người, mất thị lực, khiếm khuyết trường thị giác, nhìn đôi, rối loạn/mất ngôn ngữ, liệt mặt, thất điều, chóng mặt, rối loạn tri giác đột ngột. Cần xác định chính xác <strong>thời điểm khởi phát</strong> hoặc thời điểm cuối cùng thấy người bệnh bình thường để xét tái tưới máu.</p>
+        <div class="callout">
+          <p><strong>Phân loại mức độ nặng theo thang điểm NIHSS:</strong></p>
+          <p>• <strong>0–5 điểm:</strong> Mức độ nhẹ &nbsp;|&nbsp; • <strong>6–10 điểm:</strong> Trung bình &nbsp;|&nbsp; • <strong>11–20 điểm:</strong> Vừa đến nặng &nbsp;|&nbsp; • <strong>&gt; 20 điểm:</strong> Rất nặng, đe dọa tính mạng.</p>
+        </div>
+
+        <h3>2.3. Cận lâm sàng &amp; Chẩn đoán phân biệt</h3>
+        <ul>
+          <li><strong>CLVT sọ não không tiêm cản quang:</strong> Loại trừ chảy máu não; phát hiện dấu hiệu sớm (giảm tỷ trọng nhân xám, xóa ranh giới chất trắng - chất xám, tăng đậm động mạch bị tắc); đánh giá điểm <strong>ASPECTS</strong> (tuần hoàn trước) và <strong>pc-ASPECTS</strong> (tuần hoàn sau).</li>
+          <li><strong>CLVT mạch máu não (≥ 64 dãy) &amp; CLVT tưới máu não:</strong> Đánh giá vị trí tắc, kích thước huyết khối, tuần hoàn bàng hệ, lõi nhồi máu và vùng tranh tối tranh sáng.</li>
+          <li><strong>Cộng hưởng từ (CHT):</strong> Xung ADC giảm tín hiệu, DWI tăng tín hiệu, FLAIR, T2*, TOF; CHT tưới máu não mở rộng cửa sổ tái thông.</li>
+          <li><strong>Thăm dò chức năng &amp; xét nghiệm:</strong> Siêu âm Doppler xuyên sọ, Doppler mạch cảnh, siêu âm tim, DSA, ECG, Holter ECG, điện não đồ (nếu nghi động kinh); đường máu mao mạch, công thức máu, đông máu (PT, APTT, INR, fibrinogen, D-dimer), sinh hóa, troponin, độc chất, bilan miễn dịch/tăng đông.</li>
+          <li><strong>Chẩn đoán phân biệt:</strong> Động kinh/liệt Todd, ngất, viêm não/màng não, migraine biến chứng, u não/áp xe não, tụ máu ngoài/dưới màng cứng, chảy máu não, chảy máu dưới nhện, huyết khối tĩnh mạch não, hạ đường máu, hôn mê tăng áp lực thẩm thấu, hạ natri máu, bệnh não tăng huyết áp, bệnh não Wernicke, viêm mê đạo, ngộ độc thuốc, liệt Bell, bệnh Ménière, xơ cứng rải rác, rối loạn phân ly.</li>
+        </ul>
+
+        <h3>2.4. Điều trị nhồi máu não cấp</h3>
+        <ul>
+          <li><strong>Kiểm soát đường thở, hô hấp, sinh tồn:</strong> Đánh giá ABC, nằm ngửa đầu cao 30°, nằm nghiêng an toàn nếu rối loạn ý thức. Thở oxy khi SpO₂ ≤ 94% (duy trì &gt; 94%). Hạ sốt (paracetamol) khi thân nhiệt &gt; 38°C.</li>
+          <li><strong>Kiểm soát huyết áp trong 24 giờ đầu:</strong>
+            <ul>
+              <li><em>Hạ huyết áp:</em> Truyền dịch đẳng trương theo CVP; dùng vận mạch (noradrenalin, dobutamin) nếu đủ dịch nhưng HA chưa lên.</li>
+              <li><em>Có chỉ định tiêu huyết khối tĩnh mạch:</em> Hạ HA &lt; 185/110 mmHg trước điều trị; duy trì &lt; 180/105 mmHg trong 24 giờ đầu; không hạ HATT xuống 130–140 mmHg trong 72 giờ đầu.</li>
+              <li><em>Không chỉ định tiêu huyết khối tĩnh mạch:</em> Nếu HA &lt; 220/110 mmHg không dùng thuốc hạ áp trong ít nhất 24 giờ đầu (trừ bệnh mạch vành tiến triển, suy tim xung huyết, phình ĐMC, bệnh não THA, tiền sản giật/sản giật). Nếu HA ≥ 220/120 mmHg: giảm 15% HATT trong 24 giờ đầu.</li>
+              <li><em>Có chỉ định lấy huyết khối cơ học:</em> Duy trì HA ≤ 185/110 mmHg trước can thiệp, &lt; 180/105 mmHg trong và sau can thiệp 24 giờ; không chủ động hạ HATT &lt; 130 mmHg trong 24 giờ đầu sau can thiệp thành công.</li>
+              <li><em>Thuốc ưu tiên:</em> Nicardipine 5 mg/giờ truyền tĩnh mạch (chỉnh 2,5 mg/giờ mỗi 5–15 phút, tối đa 15 mg/giờ); cân nhắc sodium nitroprusside nếu HA tâm trương &gt; 140 mmHg hoặc không kiểm soát được.</li>
+            </ul>
+          </li>
+          <li><strong>Statin:</strong> Giảm ≥ 50% LDL-C nền và đạt LDL-C &lt; 70 mg/dL (1,8 mmol/L); dùng Atorvastatin 20–80 mg/ngày (hoặc rosuvastatin...), cân nhắc phối hợp ezetimibe hoặc thuốc ức chế PCSK9.</li>
+          <li><strong>Kiểm soát glucose máu:</strong> Bù đường nhanh khi &lt; 60 mg/dL (3,3 mmol/L); điều trị khi &gt; 180 mg/dL (10 mmol/L), mục tiêu 140–180 mg/dL (7,8–10 mmol/L).</li>
+          <li><strong>Xử trí phù não:</strong> Manitol tĩnh mạch 1–2 g/kg trong 30–60 phút (lặp lại mỗi 6–8 giờ), muối ưu trương (3% hoặc 5%), phẫu thuật mở sọ giảm áp với NMN diện rộng đe dọa tính mạng.</li>
+          <li><strong>Cơn động kinh &amp; bảo vệ tế bào thần kinh:</strong> Không dự phòng tiên phát cơn động kinh, chỉ ngăn ngừa cơn tiếp theo. Thuốc bảo vệ tế bào thần kinh: citicoline, peptid (cerebrolysin concentrate), saponin, cholin alfoscerate, piracetam, phức hợp succinic acid/nicotinamide/inosine/riboflavin...</li>
+        </ul>
+      </section>
+
+      <!-- BÀI 3 -->
+      <section class="card section-card" id="bai-3">
+        <h2>3. Hướng dẫn chẩn đoán và điều trị chảy máu não</h2>
+
+        <h3>3.1. Đại cương &amp; Nguyên nhân</h3>
+        <p>Chảy máu não (CMN) là hiện tượng máu chảy trực tiếp vào nhu mô não và/hoặc não thất mà căn nguyên không phải do chấn thương. Nguyên nhân được chia làm hai nhóm:</p>
+        <ul>
+          <li><strong>Chảy máu nội sọ nguyên phát (80–85%):</strong> Do tăng huyết áp, bệnh mạch máu dạng tinh bột.</li>
+          <li><strong>Chảy máu nội sọ thứ phát (15–20%):</strong> Vỡ dị dạng mạch máu não (AVM, phình động mạch não), u não chảy máu, huyết khối xoang tĩnh mạch não, viêm động/tĩnh mạch, do thuốc (rượu, amphetamin, cocain), rối loạn đông máu (thuốc chống đông, KKTTC, giảm tiểu cầu, thiếu yếu tố đông máu).</li>
+        </ul>
+
+        <h3>3.2. Chẩn đoán lâm sàng &amp; Cận lâm sàng</h3>
+        <p>Khởi phát đột ngột, diễn biến nhanh đạt tối đa sau 30 phút tới vài giờ với triệu chứng đau đầu, buồn nôn, liệt nửa người, rối loạn ý thức. Biểu hiện toàn phát tùy vị trí: đồi thị (rối loạn cảm giác), dưới vỏ/thùy não (vận động, khuyết thị trường, động kinh), tiểu não (đau đầu chẩm dữ dội, thất điều, nôn, nguy cơ tụt kẹt hạnh nhân tiểu não), thân não (rối loạn thần kinh thực vật, giãn đồng tử đối diện, rối loạn cơ tròn).</p>
+        <p><strong>Chẩn đoán hình ảnh:</strong> CLVT sọ não không cản quang là tiêu chuẩn xác định (ổ máu tụ tăng tỷ trọng 55–90 HU, có viền phù não giảm tỷ trọng). Thể tích khối máu tụ tính theo công thức Broderick:</p>
+        <div class="formula-box">
+          V (cm³) = (A × B × C) / 2
+          <br />
+          <small>(A: đường kính lớn nhất; B: đường kính lớn nhất vuông góc A; C: độ dày lát cắt × số lát cắt thấy máu tụ)</small>
+        </div>
+
+        <h3>3.3. Điều trị chảy máu não</h3>
+        <ul>
+          <li><strong>Cấp cứu ABC:</strong> Cân nhắc đặt nội khí quản nếu suy hô hấp, duy trì SpO₂ &gt; 94%.</li>
+          <li><strong>Phẫu thuật:</strong> Lấy khối máu tụ (kèm hoặc không mở nắp sọ giải áp) với máu tụ trên lều lớn/đè đẩy đường giữa; dẫn lưu não thất ra ngoài (± tiêu huyết khối não thất) khi chảy máu não thất gây giãn não thất; phẫu thuật lấy máu tụ tiểu não khi ý thức xấu dần, chèn ép thân não hoặc giãn não thất tắc nghẽn.</li>
+          <li><strong>Can thiệp nội mạch:</strong> Chỉ định khi CMN do phình động mạch não, AVM, rò động tĩnh mạch màng cứng.</li>
+          <li><strong>Kiểm soát huyết áp:</strong> Điều trị sớm nhất có thể (tốt nhất ≤ 2 giờ từ khởi phát). Trong 6 giờ đầu: duy trì <strong>130 mmHg &lt; HATT &lt; 150 mmHg</strong>, không giảm quá 90 mmHg so với ban đầu và duy trì ít nhất 7 ngày.</li>
+          <li><strong>Kiểm soát tăng áp lực nội sọ (ICP):</strong> Theo dõi ICP khi Glasgow &lt; 8; kê cao đầu giường 20–30°; giảm đau, an thần; mục tiêu pCO₂ 30–35 mmHg; Mannitol 20% (liều nạp 0,5–1,5 g/kg, duy trì 0,25–0,75 g/kg mỗi 4–6 giờ) hoặc muối ưu trương ≥ 3% (mục tiêu Na⁺ 145–155 mmol/L, áp lực thẩm thấu 300–320 mOsm/L).</li>
+          <li><strong>Đảo ngược chống đông:</strong> Ngừng kháng vitamin K, truyền vitamin K tĩnh mạch (mục tiêu INR &lt; 1,3) + FFP hoặc PCC; dùng protamine sulfat nếu đang dùng heparin; dùng idarucizumab (hoặc PCC) nếu dùng dabigatran; dùng PCC nếu dùng thuốc kháng yếu tố Xa.</li>
+          <li><strong>Dự phòng biến chứng &amp; Tái phát:</strong> Chống động kinh (diazepam/phenytoin cắt cơn), dự phòng huyết khối tĩnh mạch sâu, loét tỳ đè, suy dinh dưỡng, trầm cảm. Dự phòng lâu dài: HA &lt; 130/80 mmHg, bỏ thuốc lá, giảm cafein, xử trí dị dạng mạch chưa vỡ.</li>
+        </ul>
+
+        <h3>3.4. Tiên lượng — Thang điểm ICH dự đoán tử vong 30 ngày</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>Mức độ</th>
+                <th>Điểm</th>
+                <th>Tổng điểm &amp; Tỷ lệ tử vong 30 ngày</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Điểm Glasgow</strong></td><td>3–4 (2 đ) • 5–12 (1 đ) • 13–15 (0 đ)</td><td>0 – 2</td><td rowspan="5">
+                • 0 điểm: 0%<br />
+                • 1 điểm: 13%<br />
+                • 2 điểm: 26%<br />
+                • 3 điểm: 72%<br />
+                • 4 điểm: 97%<br />
+                • 5–6 điểm: 100%
+              </td></tr>
+              <tr><td><strong>Thể tích khối máu tụ</strong></td><td>≥ 30 ml (1 đ) • &lt; 30 ml (0 đ)</td><td>0 – 1</td></tr>
+              <tr><td><strong>Máu trong não thất</strong></td><td>Có (1 đ) • Không (0 đ)</td><td>0 – 1</td></tr>
+              <tr><td><strong>Vị trí chảy máu</strong></td><td>Trên lều (0 đ) • Dưới lều (1 đ)</td><td>0 – 1</td></tr>
+              <tr><td><strong>Tuổi</strong></td><td>≥ 80 tuổi (1 đ) • &lt; 80 tuổi (0 đ)</td><td>0 – 1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BÀI 4 -->
+      <section class="card section-card" id="bai-4">
+        <h2>4. Hướng dẫn chẩn đoán và điều trị phình động mạch não vỡ</h2>
+
+        <h3>4.1. Đại cương &amp; Phân loại</h3>
+        <p>Phình động mạch não là tình trạng tại một vị trí của động mạch não bị phình, giãn to ra; gồm 3 loại: phình mạch hình túi (98%), hình thoi và phình bóc tách. Tỷ lệ mắc 1,5–8% (trung bình 5%), thường gặp ở tuổi 40–65, nữ cao hơn nam 1,6 lần; tỷ lệ vỡ trung bình 1–2%/năm. Nguy cơ vỡ cao khi có tiền sử chảy máu dưới nhện, kích thước 4–7 mm, phình nhiều thùy, vị trí thông trước/đỉnh thân nền, cổ nhỏ (tỷ lệ đáy/cổ &gt; 1,6), hoặc kết hợp AVM.</p>
+
+        <h3>4.2. Chẩn đoán &amp; Phân độ lâm sàng</h3>
+        <p><strong>Chảy máu dưới nhện:</strong> 10% tử vong trước khi kịp cấp cứu. Triệu chứng điển hình: đau đầu dữ dội như “đau đầu sét đánh”, nôn, rối loạn ý thức, dấu hiệu màng não (cứng gáy). Đột quỵ chảy máu nội sọ thường gặp ở thùy trán (vỡ phình thông trước) hoặc thùy thái dương khe Sylvius (vỡ phình não giữa).</p>
+        <ul>
+          <li><strong>CLVT không cản quang:</strong> Phát hiện 99% trong ngày đầu; đánh giá phân độ Fisher / Fisher sửa đổi để tiên lượng co thắt mạch (độ 4 Fisher sửa đổi có nguy cơ co mạch 40%).</li>
+          <li><strong>Chọc dịch não tủy:</strong> Tiêu chuẩn vàng khi lâm sàng nghi ngờ nhưng CLVT/CHT âm tính (nghiệm pháp 3 ống có máu hoặc xanthochromia).</li>
+          <li><strong>DSA:</strong> Tiêu chuẩn vàng chẩn đoán và can thiệp (phát hiện túi phình &lt; 3 mm, dấu hiệu núm/búp hồng, đọng thuốc cản quang).</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Độ</th>
+                <th>Thang điểm Hunt-Hess</th>
+                <th>Thang điểm WFNS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>I</strong></td><td>Nhức đầu vừa phải, cứng gáy nhẹ</td><td>Glasgow 15 điểm, không rối loạn vận động</td></tr>
+              <tr><td><strong>II</strong></td><td>Nhức đầu nhiều, cứng gáy, liệt 1 dây thần kinh sọ</td><td>Glasgow 13–14 điểm, không rối loạn vận động</td></tr>
+              <tr><td><strong>III</strong></td><td>Ngủ gà, lú lẫn, liệt vận động vừa</td><td>Glasgow 13–14 điểm, có rối loạn vận động</td></tr>
+              <tr><td><strong>IV</strong></td><td>Hôn mê, liệt nửa người nặng, co cứng mất não sớm</td><td>Glasgow 7–12 điểm, có hoặc không rối loạn vận động</td></tr>
+              <tr><td><strong>V</strong></td><td>Hôn mê sâu, co cứng mất não và hấp hối</td><td>Glasgow 3–6 điểm, có hoặc không rối loạn vận động</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.3. Điều trị &amp; Theo dõi</h3>
+        <ul>
+          <li><strong>Điều trị nội khoa cấp cứu:</strong> Đảm bảo SpO₂ ≥ 94%; hạ HATT &lt; 160 mmHg hoặc HA trung bình &lt; 110 mmHg ngay lập tức (labetalol, nicardipin); giảm đau (fentanyl + midazolam, hoặc paracetamol); đảo ngược kháng đông (PCC 25–50 U/kg cho kháng vitamin K; idarucizumab 5g bolus cho dabigatran; tiểu cầu/desmopressin 0,4 mcg/kg cho KKTTC).</li>
+          <li><strong>Chống co thắt mạch não:</strong> <strong>Nimodipine 60 mg mỗi 4 giờ</strong> (đường uống hoặc tĩnh mạch) sớm ngay sau chảy máu dưới nhện và kéo dài đến ngày 21.</li>
+          <li><strong>Xử trí túi phình (càng sớm càng tốt, ưu tiên can thiệp nội mạch):</strong>
+            <ul>
+              <li><em>Phẫu thuật kẹp cổ (Clipping):</em> Ưu tiên khi cổ rộng, mạch nhánh phức tạp ở cổ, không tiếp cận được bằng can thiệp, hoặc kèm máu tụ lớn cần lấy giải chèn ép.</li>
+              <li><em>Can thiệp nội mạch (Coiling):</em> Ưu tiên khi Hunt-Hess I–III, cổ hẹp, không có máu tụ nhu mô/tràn máu não thất gây giãn não thất.</li>
+            </ul>
+          </li>
+          <li><strong>Đánh giá kết quả &amp; Tái khám:</strong> Dùng thang điểm Rankin sửa đổi (mRS: 0–2 tốt, 3–5 xấu, 6 tử vong) và Glasgow Outcome Scale (GOS: 4–5 tốt, 2–3 xấu, 1 tử vong). Tái khám định kỳ sau 3, 6, 12, 36 tháng bằng MRA/CTA/DSA. Theo dõi biến chứng chảy máu tái phát (18% trong giờ đầu, tử vong 50%), tràn dịch não, co thắt mạch (từ ngày thứ 3 đến 3 tuần), rối loạn chức năng tim.</li>
+        </ul>
+      </section>
+
+      <!-- BÀI 5 -->
+      <section class="card section-card" id="bai-5">
+        <h2>5. Hướng dẫn chẩn đoán và điều trị phình động mạch não chưa vỡ</h2>
+
+        <h3>5.1. Đại cương &amp; Chẩn đoán</h3>
+        <p>Phình động mạch não chưa vỡ (UIAs) gặp ở khoảng 3% người trưởng thành (trung bình 50 tuổi), tỷ lệ vỡ hàng năm khoảng 1%. Phần lớn không triệu chứng; khi kích thước trung bình, lớn (&gt; 10 mm) hoặc khổng lồ (&gt; 25 mm) có thể gây đau đầu sau hốc mắt hoặc chèn ép dây thần kinh sọ (dây II giảm thị lực; dây III sụp mi, giãn đồng tử — dấu hiệu dọa vỡ; dây III, IV, V, VI ở xoang hang; dây IX, X, XI ở đốt sống thân nền).</p>
+        <p>Chẩn đoán xác định bằng hình ảnh học: CTA phát hiện phình 1–2 mm (độ nhạy &gt; 95%), MRA TOF 3D đánh giá tốt túi phình 3–4 mm trở lên, và <strong>DSA phối hợp chụp xoay tái tạo 3 chiều</strong> là tiêu chuẩn vàng.</p>
+
+        <h3>5.2. Phân loại &amp; Thang điểm tiên lượng PHASES</h3>
+        <ul>
+          <li><strong>Theo kích thước:</strong> Nhỏ (&lt; 5 mm), trung bình (5–10 mm), lớn (10,1–25 mm), khổng lồ (&gt; 25 mm).</li>
+          <li><strong>Theo cổ túi:</strong> Cổ rộng khi đường kính cổ &gt; 4 mm và/hoặc tỷ lệ thân/cổ &lt; 2.</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí thang điểm PHASES (Jacoba P. Greving)</th>
+                <th>Phân nhóm &amp; Điểm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Phân bố dân cư</strong></td><td>Bắc Mỹ/Châu Âu ngoài Phần Lan (0) • Nhật Bản (3) • Phần Lan (5)</td></tr>
+              <tr><td><strong>Tăng huyết áp</strong></td><td>Không (0) • Có (1)</td></tr>
+              <tr><td><strong>Tuổi</strong></td><td>&lt; 70 tuổi (0) • ≥ 70 tuổi (1)</td></tr>
+              <tr><td><strong>Kích thước phình</strong></td><td>&lt; 7,0 mm (0) • 7,0–9,9 mm (3) • 10,0–19,9 mm (6) • ≥ 20 mm (10)</td></tr>
+              <tr><td><strong>Chảy máu dưới nhện trước đây</strong></td><td>Không (0) • Có (1)</td></tr>
+              <tr><td><strong>Vị trí phình</strong></td><td>ĐM cảnh trong (0) • ĐM não giữa (2) • ĐM não trước/thông sau/tuần hoàn sau (4)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="no-indent"><small><em>Tổng điểm 0–22 tương ứng nguy cơ vỡ 5 năm (ví dụ: 0 điểm = 0,4%; 7 điểm = 2,5%; 22 điểm = 17,8%).</em></small></p>
+
+        <h3>5.3. Chỉ định &amp; Phương pháp điều trị</h3>
+        <p>Chỉ định điều trị triệt để khi tiên lượng nguy cơ tai biến điều trị thấp hơn nguy cơ chảy máu tự nhiên: (a) phình dọa vỡ; (b) phình có triệu chứng chèn ép/đau đầu dai dẳng; (c) phình tiến triển tăng kích thước/thay đổi hình thái; (d) phình ổn định ở vị trí nguy cơ vỡ cao (AcomA, PcomA, AChoA, cạnh/trên mấu giường, ngã ba MCA, V4, đỉnh thân nền).</p>
+        <ul>
+          <li><strong>Phẫu thuật:</strong> Kẹp cổ túi phình bằng clip (clipping), hoặc kẹp động mạch chính kết hợp cầu nối ngoài sọ - trong sọ (EC-IC bypass) cho phình khổng lồ nền sọ.</li>
+          <li><strong>Can thiệp nội mạch:</strong> Nút coil đơn thuần, coil có bóng chèn cổ, coil có stent hỗ trợ, phá hủy động mạch chính, hoặc đặt <strong>stent chuyển hướng dòng chảy (flow diverter)</strong> ± coil hỗ trợ. Sau đặt stent phải duy trì thuốc kháng kết tập tiểu cầu. Theo dõi bằng MRA (1,5–3,0 Tesla) sau 1 tháng, 1 năm và định kỳ 6–12 tháng.</li>
+        </ul>
+      </section>
+
+      <!-- BÀI 6 -->
+      <section class="card section-card" id="bai-6">
+        <h2>6. Hướng dẫn chẩn đoán và điều trị huyết khối tĩnh mạch não</h2>
+
+        <h3>6.1. Đại cương &amp; Nguyên nhân</h3>
+        <p>Huyết khối tĩnh mạch não (HKTMN) chiếm 0,5–1% tổng số người bệnh đột quỵ, thường gặp ở người trẻ (tuổi trung bình 33, nữ chiếm 2/3). Các yếu tố nguy cơ chính gồm: tăng đông máu (thuốc tránh thai đường uống chiếm 54,3%, mang thai/hậu sản, hóa trị liệu, đột biến yếu tố V Leiden, prothrombin G20210A, thiếu protein C/S/AT III, COVID-19/vắc-xin), nhiễm trùng tại chỗ vùng đầu mặt (tai, xoang, hốc mắt), bệnh tự miễn (lupus, Behçet), chấn thương sọ não; 20–35% chưa rõ nguyên nhân.</p>
+
+        <h3>6.2. Chẩn đoán</h3>
+        <p>Lâm sàng đa dạng: nhức đầu (triệu chứng đầu tiên, tăng khi làm nghiệm pháp Valsalva hoặc nằm nghiêng, đôi khi kiểu “sét đánh”), hội chứng tăng áp lực nội sọ (phù gai thị, nhìn mờ), dấu hiệu thần kinh khu trú (liệt 1 chi/nửa người, thất ngôn), co giật (cục bộ/toàn thể). Vị trí thường gặp nhất là xoang tĩnh mạch dọc trên (39–62%) và xoang ngang (44–73%).</p>
+        <ul>
+          <li><strong>Hình ảnh học:</strong> CLVT không cản quang (dấu hiệu delta đặc; bình thường ở 30% trường hợp); CLVT tĩnh mạch não (dấu hiệu delta rỗng); <strong>CHT kết hợp T2* và chụp tĩnh mạch não (MRV)</strong> là phương pháp nhạy nhất; DSA chỉ định khi nghi ngờ chưa rõ.</li>
+          <li><strong>Xét nghiệm:</strong> D-dimer &gt; 500 µg/L hỗ trợ chẩn đoán (nhưng bình thường không loại trừ); xét nghiệm tăng đông nên làm ít nhất 2 tuần sau ngừng kháng đông đường uống; tầm soát ung thư ở người bệnh &gt; 40 tuổi chưa rõ nguyên nhân.</li>
+        </ul>
+
+        <h3>6.3. Điều trị &amp; Tiên lượng</h3>
+        <ul>
+          <li><strong>Chống đông (nền tảng):</strong> Khởi đầu bằng <strong>LMWH tiêm dưới da hoặc heparin truyền tĩnh mạch</strong> ngay cả khi có nhồi máu não hoặc chảy máu não/dưới nhện do HKTMN. Sau giai đoạn cấp chuyển sang kháng vitamin K (mục tiêu INR 2–3) hoặc DOACs (dabigatran 150 mg x 2 lần/ngày hoặc rivaroxaban 20 mg/ngày tối thiểu 6 tháng). Phụ nữ có thai dùng LMWH suốt thai kỳ và ít nhất 6 tuần–6 tháng sau sinh.</li>
+          <li><strong>Thời gian duy trì kháng đông:</strong> 3 tháng (yếu tố nguy cơ tạm thời đã giải quyết); 6–12 tháng (không rõ nguyên nhân/tăng đông nhẹ); suốt đời (tăng đông nặng hoặc tái phát).</li>
+          <li><strong>Biến chứng &amp; Cứu vãn:</strong> Tiêu huyết khối, lấy huyết khối cơ học hoặc mở sọ giải áp nếu tiến triển nặng dù đã chống đông đầy đủ. Dùng thuốc chống động kinh ngay khi có cơn đầu tiên (ưu tiên valproate hoặc levetiracetam). Khoảng 75% hồi phục hoàn toàn; thang điểm tiên lượng ISCVT (Ferro JM) ≥ 3 điểm tiên lượng xấu.</li>
+        </ul>
+      </section>
+
+      <!-- BÀI 7 -->
+      <section class="card section-card" id="bai-7">
+        <h2>7. Hướng dẫn chẩn đoán và điều trị sa sút trí tuệ nguyên nhân mạch máu</h2>
+
+        <h3>7.1. Đại cương &amp; Nguyên nhân</h3>
+        <p>Sa sút trí tuệ (SSTT) căn nguyên mạch máu là nguyên nhân phổ biến thứ hai sau bệnh Alzheimer, chiếm 15–20% ở Bắc Mỹ/Châu Âu và &gt; 30% ở Châu Á; tỷ lệ SSTT sau đột quỵ/TIA dao động 5–34% sau 1 năm. Nguyên nhân gồm: nhồi máu ổ khuyết đa ổ, nhồi máu tái phát nhiều lần, nhồi máu một ổ ở vị trí chiến lược (hồi góc, đồi thị), bệnh Binswanger (bệnh não xơ vữa dưới vỏ), và thể di truyền (CADASIL, CARASIL).</p>
+
+        <h3>7.2. Chẩn đoán</h3>
+        <p>Đánh giá nhận thức bằng test <strong>MMSE</strong> (&lt; 24/30 điểm) và <strong>MoCA</strong> (nhạy hơn trong SSTT mạch máu ở các lĩnh vực tập trung, chú ý và điều hành). Chẩn đoán dựa trên tiêu chuẩn <strong>DSM-5 (2013)</strong> và <strong>VAS-COG</strong> (khẳng định suy giảm nhận thức + bằng chứng căn nguyên mạch máu trên lâm sàng/hình ảnh học CLVT, CHT, FDG-PET, loại trừ mê sảng và các nguyên nhân khác).</p>
+
+        <h3>7.3. Điều trị &amp; Khuyến cáo</h3>
+        <ul>
+          <li><strong>Kiểm soát yếu tố nguy cơ &amp; lối sống:</strong> Kiểm soát huyết áp, hạ cholesterol, đường huyết tương (90–150 mg/dL), ngừng hút thuốc, tránh béo phì, chế độ ăn nhiều rau quả/cá, tập thể dục và tập luyện nhận thức (Mức độ II, Hạng B).</li>
+          <li><strong>Thuốc điều trị triệu chứng &amp; hỗ trợ:</strong>
+            <ul>
+              <li>Donepezil (Mức độ I, Hạng A) và Galantamine (Mức độ I, Hạng A cho SSTT hỗn hợp): cải thiện chức năng nhận thức mức độ nhẹ - trung bình.</li>
+              <li>Memantine (Mức độ I, Hạng A): làm chậm mất chức năng nhận thức.</li>
+              <li>Thuốc tăng trưởng thần kinh: Citicoline, Peptid/Cerebrolysin concentrate (Mức độ I–II, Hạng B); Vinpocetine 30–60 mg/ngày, Ginkgo biloba EGb 761 240 mg/ngày (Mức độ II, Hạng B); Piracetam (Mức độ IV, GPP).</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- BÀI 8 -->
+      <section class="card section-card" id="bai-8">
+        <h2>8. Hướng dẫn chẩn đoán và điều trị dị dạng thông động tĩnh mạch não (AVM)</h2>
+
+        <h3>8.1. Đại cương &amp; Lâm sàng</h3>
+        <p>Dị dạng thông động - tĩnh mạch não (AVM) có tần suất mới chẩn đoán ~1/100.000 dân/năm, tỷ lệ tử vong hàng năm 0,7–2,9%. Biểu hiện thường gặp nhất là <strong>chảy máu não (50–70%)</strong>, tiếp theo là <strong>động kinh (18–35%, trung bình 26%)</strong>, đau đầu mạn tính (6–14%) và dấu thần kinh khu trú (3–10%). Nguy cơ chảy máu suốt đời tính theo công thức:</p>
+        <div class="formula-box">
+          a = 1 − bˣ &nbsp;&nbsp;(với b = 1 − nguy cơ chảy máu hàng năm; x = số năm kỳ vọng còn lại; ước lượng nhanh: a ≈ 105 − tuổi)
+        </div>
+
+        <h3>8.2. Phân độ Spetzler-Martin &amp; Nataf</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí Spetzler-Martin (1986)</th>
+                <th>Phân loại &amp; Điểm</th>
+                <th>Hướng dẫn xử trí theo Grade (Tổng 1–5 điểm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Kích cỡ nidus</strong></td><td>Nhỏ &lt; 3 cm (1) • Trung bình 3–6 cm (2) • Lớn &gt; 6 cm (3)</td><td rowspan="3">
+                • <strong>Grade I–II:</strong> Phẫu thuật lấy toàn bộ khối AVM (hoặc xạ phẫu nếu &lt; 3 cm không thuận lợi phẫu thuật).<br />
+                • <strong>Grade II–V:</strong> Phối hợp đa mô thức (nút mạch trước mổ/xạ phẫu).<br />
+                • <strong>Grade III (chưa vỡ):</strong> Cân nhắc tư vấn kỹ.<br />
+                • <strong>Grade IV–V (chưa vỡ):</strong> Điều trị bảo tồn, theo dõi cẩn thận.
+              </td></tr>
+              <tr><td><strong>Vùng não chức năng</strong></td><td>Có chức năng (1) • Ít chức năng (0)</td></tr>
+              <tr><td><strong>Tĩnh mạch dẫn lưu</strong></td><td>Nông (0) • Sâu (1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Phân loại Nataf đánh giá nguy cơ chảy máu (4 Grade): Grade Ia (13%), Ib (38%), II (48%), III &amp; IV (90%). Ba phương thức điều trị triệt căn gồm vi phẫu sọ não, can thiệp nội mạch nút tắc và xạ phẫu; tiêu chuẩn khỏi hoàn toàn được xác nhận bằng chụp DSA (và MRA/T1 có thuốc/T2 không còn flow void).</p>
+      </section>
+
+      <!-- BÀI 9 -->
+      <section class="card section-card" id="bai-9">
+        <h2>9. Hướng dẫn sử dụng hình ảnh học trong chẩn đoán và điều trị nhồi máu não cấp</h2>
+
+        <h3>9.1. Vai trò — Nguyên tắc 4 chữ P</h3>
+        <p>Hình ảnh học thần kinh đóng vai trò thiết yếu trong chẩn đoán và quyết định tái thông nhồi máu não cấp, tóm tắt theo 4 chữ P: <strong>Parenchyma</strong> (nhu mô não — loại trừ chảy máu, giả đột quỵ, đánh giá tổn thương sớm), <strong>Pipes</strong> (mạch máu não — tìm tắc mạch lớn), <strong>Perfusion</strong> (tưới máu não — thể tích lõi nhồi máu), và <strong>Penumbra</strong> (vùng tranh tối tranh sáng).</p>
+
+        <h3>9.2. Cắt lớp vi tính (CLVT) &amp; Cộng hưởng từ (CHT)</h3>
+        <ul>
+          <li><strong>CLVT không tiêm cản quang:</strong> Thiết lập cửa sổ nhu mô hẹp (độ rộng/trung tâm 30/30) để tăng độ nhạy. Năm dấu hiệu sớm: xóa mờ nhân đậu, dấu hiệu ruy băng thùy đảo, mất/thu hẹp khe Sylvius, mất ranh giới chất trắng - chất xám &amp; mờ rãnh vỏ não, dấu hiệu tăng quang động mạch. Đánh giá thang điểm <strong>ASPECTS (10 điểm)</strong> trên 2 lát cắt ngang đồi thị-nhân nền và trên nhân nền (C, L, I, IC, M1–M6). Trong cửa sổ 6 giờ: ASPECTS ≥ 6 chỉ định lấy huyết khối cơ học; 3–5 nên chỉ định; 0–2 không nên chỉ định.</li>
+          <li><strong>CLVT mạch máu não (CTA):</strong> Phát hiện tắc hẹp nội sọ (độ nhạy 97–100%, đặc hiệu 98–100%) và ngoài sọ; có thể chụp ngay không cần chờ kết quả chức năng thận.</li>
+          <li><strong>Cộng hưởng từ (CHT):</strong> Xung DWI là tiêu chuẩn vàng phát hiện lõi nhồi máu (độ nhạy 99%, đặc hiệu 92%; ADC &lt; 620 × 10⁻⁶ mm²/s). <strong>Bất tương xứng DWI–FLAIR</strong> (tăng tín hiệu trên DWI, chưa tăng trên FLAIR) gợi ý khởi phát trong vòng 3–4,5 giờ, giúp chỉ định tiêu huyết khối tĩnh mạch cho đột quỵ không rõ giờ khởi phát. Xung T2* phát hiện chảy máu và vi chảy máu.</li>
+        </ul>
+
+        <h3>9.3. Hình ảnh học tưới máu não &amp; Cửa sổ mở rộng (&gt; 6 giờ)</h3>
+        <p>Các thông số tưới máu gồm CBF (vùng lõi hoại tử khi CBF &lt; 30%), CBV (lõi khi CBV &lt; 40% hoặc &lt; 2 ml/100g), MTT và TTP/Tmax (vùng thiếu máu nguy cơ khi Tmax &gt; 6 giây). Vùng tranh tối tranh sáng = PWI − DWI.</p>
+        <ul>
+          <li><strong>Tiêu chuẩn DAWN (6–24 giờ):</strong> ≥ 80 tuổi (NIHSS ≥ 10, lõi &lt; 21 ml); &lt; 80 tuổi (NIHSS ≥ 10 và lõi &lt; 31 ml, hoặc NIHSS ≥ 20 và lõi &lt; 51 ml).</li>
+          <li><strong>Tiêu chuẩn DEFUSE III (6–16 giờ):</strong> Tuổi 18–90, NIHSS ≥ 6, lõi &lt; 70 ml, vùng tranh tối tranh sáng ≥ 15 ml, tỷ số bất tương xứng ≥ 1,8.</li>
+        </ul>
+      </section>
+
+      <!-- BÀI 10 -->
+      <section class="card section-card" id="bai-10">
+        <h2>10. Hướng dẫn chẩn đoán và điều trị tiêu huyết khối trong nhồi máu não cấp</h2>
+
+        <h3>10.1. Thuốc &amp; Chỉ định</h3>
+        <p>Chỉ các tác nhân đặc hiệu fibrin được khuyến cáo gồm <strong>Alteplase</strong> (thời gian bán thải 4–6 phút) và <strong>Tenecteplase</strong> (thời gian bán thải 20–24 phút, đặc hiệu fibrin hơn, dùng bolus tĩnh mạch 1 liều).</p>
+        <ul>
+          <li><strong>Chỉ định chuẩn:</strong> Tuổi &gt; 18 (thận trọng trên 80 tuổi); khởi phát rõ ràng &lt; 270 phút (4,5 giờ); có khiếm khuyết thần kinh định lượng được (NIHSS &gt; 5 hoặc NIHSS ≤ 5 nhưng gây tàn tật rõ ràng).</li>
+          <li><strong>Mở rộng cửa sổ thời gian (Alteplase / cân nhắc Tenecteplase):</strong>
+            <ul>
+              <li><em>Đột quỵ thức giấc (CHT):</em> Trong vòng 4,5 giờ từ lúc phát hiện, có bất tương xứng DWI–FLAIR, tổn thương DWI ≤ 1/3 vùng MCA, NIHSS ≤ 25, không có kế hoạch lấy huyết khối cơ học.</li>
+              <li><em>Trong vòng 9 giờ từ điểm giữa giấc ngủ hoặc NMN 4,5–9 giờ rõ giờ khởi phát (CLVT/CHT tưới máu):</em> Lõi &lt; 70 ml (CBF &lt; 30% hoặc ADC &lt; 620 µm²/s), tỷ lệ giảm tưới máu/lõi &gt; 1,2, penumbra &gt; 10 ml (Tmax &gt; 6s), không có kế hoạch can thiệp động mạch.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>10.2. Liều dùng &amp; Mục tiêu thời gian (“Thời gian là não”)</h3>
+        <ul>
+          <li><strong>Alteplase liều chuẩn:</strong> <strong>0,9 mg/kg</strong> (tối đa 90 mg): tiêm tĩnh mạch 10% trong 1 phút, truyền tĩnh mạch 90% còn lại trong 60 phút.</li>
+          <li><strong>Alteplase liều 0,6 mg/kg:</strong> Tối đa 60 mg (15% bolus 1 phút, 85% truyền 60 phút) có thể ưu tiên khi nguy cơ chảy máu chuyển dạng cao.</li>
+          <li><strong>Tenecteplase (TNK):</strong> <strong>0,25 mg/kg</strong> (tối đa 25 mg), tiêm tĩnh mạch một liều.</li>
+          <li><strong>Mục tiêu thời gian cửa – kim ≤ 60 phút</strong> (tối ưu &lt; 45 phút, thậm chí &lt; 30 phút): Khám lâm sàng ≤ 10 phút → Liên hệ nhóm đột quỵ ≤ 15 phút → Chụp CLVT/CHT ≤ 25 phút → Đọc hình ảnh ≤ 45 phút → Tiêu huyết khối ≤ 60 phút.</li>
+        </ul>
+
+        <h3>10.3. Chống chỉ định chính &amp; Xử trí biến chứng</h3>
+        <p>Chống chỉ định gồm: chấn thương đầu/phẫu thuật nội sọ hoặc tủy sống trong 3 tháng; chảy máu não hoặc tiền sử chảy máu não (vi chảy máu &gt; 10); nghi chảy máu dưới nhện; chảy máu tạng cấp/tiêu hóa trong 21 ngày; HA ≥ 185/110 mmHg chưa kiểm soát; tiểu cầu &lt; 100 G/L; INR &gt; 1,7 hoặc PT &gt; 15s; aPTT &gt; 40s hoặc LMWH liều điều trị; dùng DOAC &lt; 48 giờ (trừ khi đã trung hòa dabigatran bằng idarucizumab 5g); viêm nội tâm mạc nhiễm khuẩn; u nội sọ trong trục; NMN diện rộng &gt; 1/3 bán cầu.</p>
+        <ul>
+          <li><strong>Chảy máu nội sọ có triệu chứng trong 24 giờ:</strong> Dừng alteplase; xét nghiệm công thức máu, đông máu, nhóm máu; truyền Cryo 10U (300–400 mL) trong 10–30 phút (bổ sung nếu fibrinogen &lt; 150 mg/dL); Tranexamic acid 1000 mg truyền 10 phút hoặc ε-aminocaproic acid; hội chẩn huyết học/ngoại thần kinh.</li>
+          <li><strong>Phản vệ / phù thanh quản (hay gặp khi dùng ACEI):</strong> Dừng alteplase và ACEI; bảo vệ đường thở; Methylprednisolone 125 mg TM + Diphenhydramine 50 mg TM + kháng H2 (Ranitidine 50 mg / Famotidine 20 mg TM) + Adrenalin nếu cần.</li>
+        </ul>
+      </section>
+
+      <!-- BÀI 11 -->
+      <section class="card section-card" id="bai-11">
+        <h2>11. Hướng dẫn chẩn đoán và điều trị can thiệp nội mạch trong nhồi máu não cấp</h2>
+
+        <h3>11.1. Tiêu chuẩn lựa chọn lấy huyết khối cơ học (LHK)</h3>
+        <ul>
+          <li><strong>Trong vòng 6 giờ (lõi nhỏ):</strong> Tuổi ≥ 18, NIHSS ≥ 6, ASPECTS ≥ 6, mRS trước đột quỵ ≤ 1, tắc động mạch lớn tuần hoàn trước (đoạn tận ICA, M1, đầu M2 MCA, A1/A2 ACA).</li>
+          <li><strong>Từ 6 đến 24 giờ (lõi nhỏ):</strong> Tuổi ≥ 18, mRS ≤ 1 (DAWN) hoặc ≤ 2 (DEFUSE III), tắc ICA hoặc M1 MCA, đáp ứng tiêu chuẩn bất tương xứng lâm sàng–lõi (DAWN) hoặc tưới máu (DEFUSE III).</li>
+          <li><strong>Lõi nhồi máu lớn (≤ 6 giờ, mở rộng 6–12 giờ sau tham vấn):</strong> NIHSS ≥ 6, tuổi ≥ 18, mRS ≤ 1, tắc ICA/M1, ASPECTS 3–5 hoặc ASPECTS ≥ 6 kèm CTP lõi ≥ 50 ml và tỷ số Tmax&gt;6s/lõi &gt; 1,2.</li>
+          <li><strong>Tuần hoàn sau (tắc động mạch thân nền trong 12 giờ):</strong> Tuổi 18–80, NIHSS ≥ 6, mRS ≤ 2.</li>
+        </ul>
+
+        <h3>11.2. Kỹ thuật can thiệp &amp; Thang độ tái thông mTICI</h3>
+        <p>Kiểm soát HATT 150–180 mmHg trước tái tưới máu và &lt; 140 mmHg sau tái tưới máu thành công (≤ 180/105 mmHg nếu có dùng alteplase trước đó). Các kỹ thuật chính: kéo huyết khối bằng <strong>stent thu hồi</strong> (ưu tiên ống thông dẫn gắn bóng), <strong>hút huyết khối trực tiếp</strong> (ống hút 3F–6F), <strong>phối hợp hút + stent</strong> (Solumbra hoặc CAPTIVE), và <strong>nong bóng ± đặt stent nội mạch</strong> khi hẹp xơ vữa nền.</p>
+        <div class="callout">
+          <p><strong>Thang độ tái thông mạch não cải biên (mTICI):</strong> Độ 0 (không tái thông) • Độ 1 (có dòng chảy qua chỗ tắc, không tưới máu nhánh xa) • Độ 2a (tái tưới máu &lt; 50% vùng cấp máu) • <strong>Độ 2b (≥ 50% nhưng chưa hoàn toàn)</strong> • <strong>Độ 3 (tái tưới máu hoàn toàn)</strong>. Tái thông thành công khi đạt <strong>mTICI 2b–3</strong>.</p>
+        </div>
+
+        <h3>11.3. Biến cố bất lợi &amp; Xử trí</h3>
+        <ul>
+          <li><strong>Thoát thuốc ngoại mạch:</strong> Trung hòa heparin bằng protamin sulfat (1 mg/100 UI heparin, tối đa 50 mg), bóng chẹn hoặc bít mạch nếu chảy nhiều, phẫu thuật dẫn lưu nếu hiệu ứng khối lớn.</li>
+          <li><strong>Co thắt mạch nặng:</strong> Bơm chậm đường động mạch 2 mg nimodipine pha nước muối sinh lý trong 10–15 phút.</li>
+          <li><strong>Khác:</strong> Bóc tách mạch (aspirin hoặc đặt stent), máu tụ/giả phình động mạch đùi (&lt; 2 cm băng ép theo dõi; &gt; 2 cm cân nhắc phẫu thuật), chảy máu khoang sau phúc mạc (chụp CLVT bụng, bù dịch/máu, phẫu thuật cầm máu).</li>
+        </ul>
+      </section>
+
+      <!-- BÀI 12 -->
+      <section class="card section-card" id="bai-12">
+        <h2>12. Hướng dẫn chẩn đoán và điều trị dự phòng tái phát nhồi máu não theo căn nguyên</h2>
+
+        <h3>12.1. Đột quỵ do xơ vữa động mạch lớn</h3>
+        <ul>
+          <li><strong>Hẹp động mạch cảnh ngoài sọ:</strong> Xem xét phẫu thuật bóc nội mạc (CEA) khi hẹp nặng có triệu chứng 70–99% (cân nhắc ở 50–69%), thực hiện sớm trong vòng 2 tuần. Đặt stent mạch cảnh (CAS) là lựa chọn thay thế khi nguy cơ phẫu thuật tim mạch cao; ưu tiên CEA nếu tuổi ≥ 70 hoặc can thiệp trong tuần đầu.</li>
+          <li><strong>Hẹp động mạch lớn nội sọ:</strong> Tỷ lệ tái phát 1 năm lên tới 18% nếu hẹp ≥ 70%. Dùng Aspirin 325 mg/ngày (không dùng kháng vitamin K); có thể phối hợp Clopidogrel 75 mg + Aspirin tối đa 90 ngày (hẹp 70–99% trong 30 ngày gần đây) hoặc Ticagrelor 90 mg x 2/ngày + Aspirin ≤ 30 ngày (hẹp &gt; 30% trong 24 giờ). Không đặt stent nội sọ như trị liệu đầu tay; duy trì HATT &lt; 140 mmHg và LDL-C &lt; 55 mg/dL (1,4 mmol/L).</li>
+          <li><strong>Điều trị nội khoa tích cực chung:</strong> HA &lt; 130/80 mmHg; Atorvastatin đến 80 mg/ngày (mục tiêu LDL-C &lt; 70 mg/dL, thêm ezetimibe hoặc ức chế PCSK9 nếu cần).</li>
+        </ul>
+
+        <h3>12.2. Đột quỵ do huyết khối tim</h3>
+        <p>Rung nhĩ (mạn tính, vĩnh viễn, từng cơn) là nguyên nhân phổ biến nhất; đánh giá nguy cơ bằng thang điểm <strong>CHADS₂</strong> và <strong>CHA₂DS₂-VASc</strong>.</p>
+        <ul>
+          <li><strong>Rung nhĩ không có bệnh van tim:</strong> Ưu tiên DOACs (apixaban, dabigatran, edoxaban, rivaroxaban) hơn kháng vitamin K. Thời điểm khởi đầu kháng đông: ngày đầu với TIA; ngày 2–14 với NMN nguy cơ chuyển dạng chảy máu thấp; sau 14 ngày nếu nguy cơ chảy máu cao.</li>
+          <li><strong>Rung nhĩ kèm van cơ học hoặc hẹp van hai lá trung bình - nặng:</strong> Dùng kháng vitamin K (mục tiêu INR 2,5–3,5), thêm Aspirin 75–100 mg/ngày nếu van hai lá cơ học có tiền sử NMN/TIA trước thay van.</li>
+          <li><strong>Còn lỗ bầu dục (PFO):</strong> Người bệnh 18–60 tuổi bị NMN không phải lỗ khuyết chưa rõ nguyên nhân kèm PFO nguy cơ cao (phình vách liên nhĩ, shunt phải-trái lớn, điểm RoPE cao) hợp lý chỉ định đóng PFO qua ống thông kết hợp kháng tiểu cầu dài hạn.</li>
+        </ul>
+
+        <h3>12.3. Bệnh lý mạch máu nhỏ &amp; Căn nguyên khác</h3>
+        <ul>
+          <li><strong>Bệnh lý mạch máu nhỏ (20–30% NMN, ổ khuyết &lt; 15 mm):</strong> Kiểm soát chặt tăng huyết áp, đái tháo đường và dùng thuốc kháng kết tập tiểu cầu.</li>
+          <li><strong>Lóc tách động mạch cảnh/đốt sống ngoài sọ:</strong> Dùng aspirin hoặc warfarin ít nhất 3 tháng.</li>
+          <li><strong>Bệnh Moyamoya:</strong> Cân nhắc phẫu thuật tái lập mạch máu bắc cầu trực tiếp/gián tiếp và dùng aspirin đơn trị liệu.</li>
+        </ul>
+      </section>
+
+      <!-- BÀI 13 -->
+      <section class="card section-card" id="bai-13">
+        <h2>13. Phục hồi chức năng sau đột quỵ</h2>
+
+        <h3>13.1. Các vấn đề khiếm khuyết &amp; Nhóm đa chuyên ngành</h3>
+        <p>Các khiếm khuyết thường gặp sau đột quỵ gồm: liệt vận động (&gt; 80% người bệnh), hiện tượng đồng động, co cứng kiểu tháp, rối loạn thăng bằng/cảm giác (đau vùng đồi thị), rối loạn đại tiểu tiện, bán manh, rối loạn nuốt (42–67% trong 3 ngày đầu — nguy cơ hít sặc thầm lặng và viêm phổi), thất ngôn (Broca, Wernicke, toàn bộ, xuyên vỏ), suy giảm nhận thức (~30% tiến triển sa sút trí tuệ sau 1 năm) và trầm cảm sau đột quỵ.</p>
+        <p>Chương trình phục hồi chức năng (PHCN) đòi hỏi nhóm đa chuyên ngành (bác sĩ PHCN, điều dưỡng, KTV vật lý trị liệu, hoạt động trị liệu, ngôn ngữ trị liệu, chỉnh hình, tâm lý lâm sàng, công tác xã hội, dinh dưỡng) thực hiện theo chu trình 4 bước của Langhorne: <strong>Lượng giá → Thiết lập mục tiêu → Can thiệp → Tái lượng giá</strong>.</p>
+
+        <h3>13.2. Các giai đoạn can thiệp &amp; Khuyến cáo trọng tâm</h3>
+        <ul>
+          <li><strong>Giai đoạn (tối) cấp (0–24 giờ):</strong> Tập thụ động/chủ động nhẹ nhàng tại giường, đặt tư thế đúng, phòng loét tỳ đè, vật lý trị liệu hô hấp, tập nuốt an toàn, tư vấn dinh dưỡng. <em>Lưu ý:</em> Không vận động rất sớm cường độ cao trong 24 giờ đầu (Phân loại III, Bằng chứng A).</li>
+          <li><strong>Giai đoạn bán cấp (phục hồi sớm 24 giờ – 3 tháng; phục hồi muộn 3–6 tháng):</strong> Vận động sớm rời giường thường bắt đầu sau 24–48 giờ khi tình trạng cho phép (Bằng chứng B). Thời gian khuyến cáo tối thiểu 45–60 phút/ngày cho mỗi chuyên ngành trị liệu.</li>
+          <li><strong>Các khuyến cáo Phân loại I (Nên thực hiện):</strong>
+            <ul>
+              <li>Đánh giá nguy cơ loét bằng thang điểm Braden, xoay trở thường xuyên, dùng đệm chống loét.</li>
+              <li>Sàng lọc rối loạn nuốt sớm trước khi ăn/uống/uống thuốc; vệ sinh miệng sạch giảm viêm phổi hít; nuôi ăn qua ống thông trong vòng 7 ngày nếu không nuốt an toàn.</li>
+              <li>Tiêm botulinum toxin giảm co cứng chi trên và chi dưới ảnh hưởng dáng đi (I, A).</li>
+              <li>Vận động tích cực, lặp đi lặp lại theo tác vụ; dùng nẹp dưới gối cho bàn chân rủ (I, A); tập thăng bằng, dụng cụ trợ giúp đi lại/xe lăn phù hợp.</li>
+              <li>Khám sàng lọc khiếm khuyết nhận thức trước khi ra viện (I, B); tập luyện trong môi trường giàu kích thích (I, A).</li>
+            </ul>
+          </li>
+          <li><strong>Giai đoạn mạn tính (&gt; 6 tháng) &amp; Sau xuất viện:</strong> Theo dõi trong vòng 72 giờ sau xuất viện bởi nhóm đa chuyên ngành; tiếp tục PHCN tại viện/trung tâm ngoại trú hoặc PHCN tại nhà và cộng đồng để tối đa hóa sự độc lập trong sinh hoạt hàng ngày.</li>
+        </ul>
+
+        <div class="callout">
+          <p><strong>Tài liệu gốc:</strong> Bộ Y tế (2024), <em>Hướng dẫn chẩn đoán và điều trị đột quỵ não</em>, ban hành kèm theo Quyết định số 3312/QĐ-BYT ngày 05/11/2024, Hà Nội.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">↑</button>
+
+  <script>
+    (function () {
+      const progressBadge = document.getElementById('reading-progress');
+      const progressFill = document.getElementById('progress-fill');
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+      const sections = tocLinks
+        .map((link) => {
+          const id = link.getAttribute('href').slice(1);
+          return document.getElementById(id);
+        })
+        .filter(Boolean);
+
+      const sidebar = document.getElementById('sidebar');
+      const tocToggle = document.getElementById('toc-toggle');
+      const backToTopBtn = document.getElementById('back-to-top');
+
+      // Mobile TOC toggle
+      if (tocToggle) {
+        tocToggle.addEventListener('click', () => {
+          const isOpen = sidebar.classList.toggle('open');
+          tocToggle.setAttribute('aria-expanded', String(isOpen));
+          tocToggle.textContent = isOpen ? 'Mục lục ▴' : 'Mục lục ▾';
+        });
+      }
+
+      // Close mobile TOC after clicking a link
+      tocLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 960 && sidebar.classList.contains('open')) {
+            sidebar.classList.remove('open');
+            tocToggle.setAttribute('aria-expanded', 'false');
+            tocToggle.textContent = 'Mục lục ▾';
+          }
+        });
+      });
+
+      // Back to top
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      let activeId = sections[0] ? sections[0].id : '';
+
+      function updateOnScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+
+        progressBadge.textContent = percent + '%';
+        progressFill.style.width = percent + '%';
+
+        if (backToTopBtn) {
+          backToTopBtn.classList.toggle('visible', scrollTop > 360);
+        }
+
+        // ScrollSpy: xác định section đang đọc
+        const triggerLine = window.innerWidth <= 960 ? 120 : 100;
+        let current = sections[0] ? sections[0].id : '';
+
+        for (let i = 0; i < sections.length; i++) {
+          const rect = sections[i].getBoundingClientRect();
+          if (rect.top <= triggerLine) {
+            current = sections[i].id;
+          } else {
+            break;
+          }
+        }
+
+        // Nếu đã cuộn chạm đáy trang, đánh dấu mục cuối cùng
+        if (docHeight > 0 && scrollTop >= docHeight - 4 && sections.length > 0) {
+          current = sections[sections.length - 1].id;
+        }
+
+        if (current !== activeId) {
+          activeId = current;
+          tocLinks.forEach((link) => {
+            const isMatch = link.getAttribute('href') === '#' + activeId;
+            link.classList.toggle('active', isMatch);
+            if (isMatch && window.innerWidth > 960) {
+              link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+          });
+        }
+      }
+
+      let ticking = false;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              updateOnScroll();
+              ticking = false;
+            });
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('resize', updateOnScroll);
+      updateOnScroll();
+    })();
+  </script>
+</body>
+</html>
